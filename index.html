@@ -1,0 +1,32 @@
+#include<stdio.h>
+int main(){
+    // 判断一个数是否为质数，输出100以内所有质数
+    int b,c,S;
+    scanf("%d",&S);
+    int count=0 , sum=2;
+    int is_prime; 
+    if(S==1)printf("0");
+    else{
+    printf("%d\n", 2);
+    b=3; 
+    while(1){
+        if(sum>S) break;
+        is_prime = 1; 
+        for(c=2;c<b;c++){
+            if(b%c == 0){
+                is_prime = 0;
+                break; 
+            }
+        }
+        if(is_prime == 1){
+            sum = sum + b;
+            if(sum>S) break;
+            printf("%d\n", b);
+            count++;
+        }
+        b++; 
+    }
+    printf("%d",count+1);
+    }
+    return 0;
+}
